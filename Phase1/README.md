@@ -33,7 +33,30 @@ Missing text: 0
 ενώ τα `title` και `text` θα χρησιμοποιηθούν ως πεδία αναζήτησης. Το
 `records_check.py` ελέγχει τα δεδομένα· δεν δημιουργεί νέο αρχείο ή ευρετήριο.
 
-## Επόμενο βήμα
+## Βήμα 2: Δημιουργία και συμπλήρωση του Elasticsearch index
 
-Στο Βήμα 2 θα δημιουργηθεί το Elasticsearch index και θα ευρετηριαστούν τα
-έγγραφα με διατήρηση του `_id`, του `title` και του `text`.
+Η υλοποίηση ακολουθεί τη σειρά του Lab2: σύνδεση με τον Elasticsearch server,
+ανάγνωση των εγγραφών JSONL, ορισμός ρυθμίσεων και mapping, δημιουργία του index
+και μαζική ευρετηρίαση των εγγράφων.
+
+Το index ονομάζεται `ir2026_phase1` και έχει ένα primary shard και μηδέν
+replicas. Τα πεδία `title` και `text` είναι τύπου `text`, χρησιμοποιούν τον
+English analyzer και βαθμολογούνται με BM25. Για κάθε έγγραφο, το `_id` της
+συλλογής διατηρείται ως Elasticsearch document ID, ώστε τα ανακτημένα IDs να
+μπορούν να συγκριθούν με τα qrels.
+
+Εκτέλεση από τον κύριο φάκελο της εργασίας, ενώ ο Elasticsearch server
+λειτουργεί:
+
+```powershell
+python .\Phase1\index_documents.py
+```
+
+Αν το `ir2026_phase1` υπάρχει ήδη, το script το διαγράφει και το δημιουργεί
+ξανά πριν από την ευρετηρίαση. Στην επιτυχημένη εκτέλεση, το αποτέλεσμα ήταν:
+
+```text
+Number of documents: 40221
+Successfully indexed documents: 40221
+Documents in the index: 40221
+```
