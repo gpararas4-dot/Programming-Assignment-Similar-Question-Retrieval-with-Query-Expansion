@@ -1,6 +1,6 @@
 num_rel               	all	3765
-num_rel_ret           	all	1127
-map                   	all	0.2503
+num_rel_ret           	all	1005
+map                   	all	0.2485
 P_5                   	all	0.0822
 P_10                  	all	0.0515
 P_15                  	all	0.0389
